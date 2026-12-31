@@ -1,0 +1,1 @@
+{ "name": "huckepack", "private": true, "type": "module", "scripts": { "start": "npx http-server -c-1 .", "test": "node tests/sim.mjs" }, "devDependencies": { "jolt-physics": "1.1.2", "three": "0.187.0" } }

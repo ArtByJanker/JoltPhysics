@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Huckepack</title>
+<meta name="claude:search" content="Huckepack ist ein gemütliches 3D-Fahrspiel im Browser. Man steuert einen Jeep über eine Insel mit sieben Biomen und liefert Kisten aus, die mit Spanngurten und Expandern auf dem Dach festgezurrt sind. Stilisierte Landschaft, echte Fahrzeug- und Ladungsphysik mit Jolt Physics und Three.js. Cozy driving game, cargo delivery, offroad.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","jolt-physics/wasm-compat":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js","jolt-physics/asm":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.js"}}</script>
+</head>
+<body class="title">
+<canvas id="view" tabindex="0" aria-label="Spielansicht"></canvas>
+
+<section id="start">
+  <h1>Huckepack</h1>
+  <p>Ein Jeep, ein Dach voller Kisten und eine Insel, auf der sich alle über Post freuen.</p>
+  <button id="go" disabled>Insel wird gebaut</button>
+  <div id="bar"><i></i></div>
+  <dl id="keys">
+    <div><dt>W A S D</dt><dd>Fahren</dd></div><div><dt>Leertaste</dt><dd>Handbremse</dd></div><div><dt>E</dt><dd>Aus- und beladen</dd></div>
+    <div><dt>R</dt><dd>Gurte nachziehen</dd></div><div><dt>C</dt><dd>Kamera</dd></div><div><dt>M</dt><dd>Karte</dd></div>
+  </dl>
+</section>
+
+<div id="hud">
+  <aside id="cargo"><h2>Auf dem Dach</h2><ul id="orders"></ul><div id="straps" title="Spannung der Gurte und Expander"></div><small id="strapText">Gurte fest</small></aside>
+  <div id="place"><b></b><span></span></div>
+  <nav id="top"><span id="coins"></span><button id="menuBtn">Menü</button></nav>
+  <div id="speed"><b>0</b><span>km/h</span><small></small></div>
+  <button id="mini" aria-label="Karte öffnen"><canvas width="360" height="360"></canvas></button>
+  <button id="prompt"></button>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+
+<div id="touch"><div id="stick"><i></i></div><div id="tb"><button data-k="r">Gurte</button><button data-k="c">Kamera</button><button data-k="t">Zurück zur Straße</button></div></div>
+
+<dialog id="map"><canvas width="1100" height="1100"></canvas><button class="close">Karte schließen</button></dialog>
+<dialog id="menu">
+  <h2>Pause</h2>
+  <div class="cols"><section><h3>Lackierung</h3><div id="paints"></div></section>
+  <section><h3>Einstellungen</h3>
+    <label>Musik <input type="checkbox" id="optMusic" checked></label><label>Geräusche <input type="checkbox" id="optFx" checked></label>
+    <label>Tageszeit <select id="optTime"><option value="auto">läuft weiter</option><option value="7">Morgen</option><option value="13">Mittag</option><option value="18.7">Abendrot</option><option value="23">Nacht</option></select></label>
+    <label>Grafik <select id="optQ"><option value="auto">automatisch</option><option value="2">hoch</option><option value="1">mittel</option><option value="0">niedrig</option></select></label></section>
+  <section><h3>Tasten</h3><p class="k"><b>W A S D</b> oder Pfeile: fahren. <b>Leertaste</b>: Handbremse. <b>E</b>: aus- und beladen, verlorene Kisten aufsammeln. <b>R</b>: Gurte nachziehen. <b>C</b>: Kamera. <b>M</b>: Karte. <b>H</b>: Hupe. <b>L</b>: Licht. <b>T</b>: zurück auf die Straße. Maus ziehen: umsehen. Mausrad: Zoom. Gamepad geht auch.</p></section></div>
+  <button class="close">Weiterfahren</button>
+</dialog>
+<div id="fade"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
